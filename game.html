@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Flash Game</title>
+<style>
+  body {
+    margin: 0;
+    font-family: 'Trebuchet MS', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #1c1c1c, #3d3d3d);
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #flash-container {
+    text-align: center;
+    border: 4px solid #ffcc00;
+    border-radius: 12px;
+    padding: 20px;
+    background: linear-gradient(145deg, #2c2c2c, #1a1a1a);
+    box-shadow: 0 0 30px rgba(255, 204, 0, 0.5);
+    z-index: 1;
+  }
+
+  #flash-logo {
+    margin-bottom: 20px;
+  }
+
+  #flash-logo img {
+    width: 128px;
+    height: 128px;
+  }
+
+  object {
+    border: 3px solid #ffcc00;
+    border-radius: 8px;
+    box-shadow: 0 0 20px rgba(255, 204, 0, 0.6);
+    background: #000;
+  }
+
+  /* Side logos */
+  .side-logo {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 128px;   /* bigger than before */
+    height: 128px;  /* bigger than before */
+    filter: hue-rotate(0deg);
+    transition: filter 0.1s linear;
+  }
+
+  #left-logo { left: 20px; }   /* adjusted spacing for bigger size */
+  #right-logo { right: 20px; } /* adjusted spacing for bigger size */
+</style>
+</head>
+<body>
+
+<!-- Side logos using external SVG -->
+<img id="left-logo" class="side-logo" src="flash logo (custom).svg" alt="Flash Logo">
+<img id="right-logo" class="side-logo" src="flash logo (custom).svg" alt="Flash Logo">
+
+<div id="flash-container">
+  <div id="flash-logo">
+    <img src="flash logo (custom).svg" alt="Flash Logo">
+  </div>
+
+  <object width="900" height="800" data="papaspizzeria_v2.swf" type="application/x-shockwave-flash">
+    <param name="movie" value="papaspizzeria_v2.swf">
+    <param name="quality" value="high">
+    <param name="allowScriptAccess" value="always">
+    <param name="allowFullScreen" value="true">
+    <p>Flash is required to play this game.</p>
+  </object>
+</div>
+
+<script>
+  // Smoothly cycle side logo colors using CSS hue-rotate
+  let hue = 0;
+  const leftLogo = document.getElementById('left-logo');
+  const rightLogo = document.getElementById('right-logo');
+
+  setInterval(() => {
+    hue = (hue + 2) % 360;
+    leftLogo.style.filter = `hue-rotate(${hue}deg)`;
+    rightLogo.style.filter = `hue-rotate(${hue}deg)`;
+  }, 100);
+</script>
+
+</body>
+</html>
